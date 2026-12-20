@@ -136,6 +136,15 @@ final class ThemeManager {
         return d;
     }
 
+    static GradientDrawable roundedCorners(int fill, float tl, float tr, float br, float bl,
+                                            int strokeWidth, int strokeColor) {
+        GradientDrawable d = new GradientDrawable();
+        d.setColor(fill);
+        d.setCornerRadii(new float[]{tl, tl, tr, tr, br, br, bl, bl});
+        if (strokeWidth > 0) d.setStroke(strokeWidth, strokeColor);
+        return d;
+    }
+
     static boolean isLight(int color) {
         double lum = (0.299 * Color.red(color) + 0.587 * Color.green(color) + 0.114 * Color.blue(color)) / 255.0;
         return lum > 0.56;

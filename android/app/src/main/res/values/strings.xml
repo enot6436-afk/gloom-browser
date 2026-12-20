@@ -7,23 +7,24 @@
     <string name="menu_bookmarks">Bookmarks</string>
     <string name="menu_history">History</string>
     <string name="menu_add_bookmark">Add bookmark</string>
-    <string name="menu_add_sidebar">Add page to sidebar</string>
+    <string name="menu_add_sidebar">Add page to pinned apps</string>
     <string name="menu_settings">Settings</string>
     <string name="menu_share">Share page</string>
     <string name="menu_home">Home page</string>
     <string name="menu_stop">Stop</string>
+    <string name="menu_reload">Reload</string>
     <string name="menu_forward">Forward</string>
     <string name="menu_back">Back</string>
     <string name="tab_new">New tab</string>
     <string name="tab_close">Close tab</string>
     <string name="tab_title_start">Gloom Start</string>
     <string name="panel_close">Close app panel</string>
-    <string name="sidebar_add_hint">Add a pinned app</string>
+    <string name="sidebar_add_hint">Pinned apps open in isolated panels</string>
     <string name="toast_max_tabs">Tab limit reached</string>
     <string name="toast_bookmark_added">Bookmark added</string>
     <string name="toast_bookmark_exists">Bookmark already exists</string>
-    <string name="toast_sidebar_added">Added to sidebar</string>
-    <string name="toast_sidebar_exists">Already on the sidebar</string>
+    <string name="toast_sidebar_added">Added to pinned apps</string>
+    <string name="toast_sidebar_exists">Already in pinned apps</string>
     <string name="toast_download_started">Download started: %1$s</string>
     <string name="toast_blocked_count">Blocked requests: %1$d</string>
     <string name="toast_download_denied">Storage permission is required to save downloads</string>
@@ -48,7 +49,7 @@
     <string name="settings_theme">Theme</string>
     <string name="settings_language">Language</string>
     <string name="settings_language_system">System default</string>
-    <string name="settings_show_sidebar">Show left sidebar</string>
+    <string name="settings_show_sidebar">Show pinned apps button</string>
     <string name="settings_search_engine">Search engine</string>
     <string name="settings_custom_search">Custom search URL (use {query})</string>
     <string name="settings_home_url">Home page URL</string>
@@ -86,7 +87,7 @@
     <string name="settings_clear_data">Clear browsing data</string>
     <string name="settings_clear_data_desc">Cookies/site data, HTTP cache, history and isolated panel profiles</string>
     <string name="settings_clear_done">Browsing data cleared</string>
-    <string name="settings_about_text">Gloom for Android is a customizable, privacy-focused browser with a left sidebar of pinned apps that open as isolated phone-style overlay panels. No telemetry, no analytics. WebView profiles isolate cookies and site storage per panel when supported by the system WebView; Android network traffic uses the system connection (desktop proxy settings do not apply).</string>
+    <string name="settings_about_text">Gloom for Android is a fast, customizable, privacy-focused mobile browser with pinned apps that open as isolated overlay panels, a tab switcher, incognito tabs and built-in ad blocking. No telemetry, no analytics. Incognito tabs are not saved to history or restored on startup, and use a temporary WebView profile when supported by the system WebView; Android network traffic uses the system connection (desktop proxy settings do not apply).</string>
     <string name="settings_version">Version %1$s</string>
     <string name="common_save">Save</string>
     <string name="common_cancel">Cancel</string>
@@ -101,7 +102,7 @@
     <string name="close_tabs_title">Close Gloom?</string>
     <string name="close_tabs_message">There are %1$d open tabs.</string>
     <string name="close_tabs_exit">Close</string>
-    <string name="sidebar_add_title">Add to sidebar</string>
+    <string name="sidebar_add_title">Add app</string>
     <string name="sidebar_add_name">Name</string>
     <string name="sidebar_add_url">URL</string>
     <string name="sidebar_remove_title">Remove from sidebar?</string>
@@ -122,4 +123,19 @@
     <string name="theme_rose">Rose</string>
     <string name="theme_nord">Nord</string>
     <string name="theme_vault">Vault</string>
+
+    <string name="apps_button">Pinned apps</string>
+    <string name="apps_subtitle">Pinned sites open in isolated panels over the page.</string>
+    <string name="tabs_title">Tabs</string>
+    <string name="tabs_new">New tab</string>
+    <string name="tabs_new_incognito">Incognito</string>
+    <string name="panel_open_tab">Open in a browser tab</string>
+    <string name="common_close">Close</string>
+    <string name="menu_new_incognito">New incognito tab</string>
+    <string name="menu_close_incognito">Close incognito tabs</string>
+    <string name="address_hint_incognito">Search in incognito</string>
+    <string name="start_incognito_title">Incognito</string>
+    <string name="start_incognito_note">Gloom does not save history, cookies or site data from incognito tabs. Close them to end the private session.</string>
+    <string name="tab_title_incognito">Gloom Incognito</string>
+
 </resources>

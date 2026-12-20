@@ -7,23 +7,24 @@
     <string name="menu_bookmarks">Закладки</string>
     <string name="menu_history">История</string>
     <string name="menu_add_bookmark">Добавить в закладки</string>
-    <string name="menu_add_sidebar">Добавить сайт в боковую панель</string>
+    <string name="menu_add_sidebar">Добавить сайт в приложения</string>
     <string name="menu_settings">Настройки</string>
     <string name="menu_share">Поделиться страницей</string>
     <string name="menu_home">Домашняя страница</string>
     <string name="menu_stop">Остановить</string>
+    <string name="menu_reload">Обновить</string>
     <string name="menu_forward">Вперёд</string>
     <string name="menu_back">Назад</string>
     <string name="tab_new">Новая вкладка</string>
     <string name="tab_close">Закрыть вкладку</string>
     <string name="tab_title_start">Gloom Start</string>
     <string name="panel_close">Закрыть панель приложения</string>
-    <string name="sidebar_add_hint">Добавить закреплённое приложение</string>
+    <string name="sidebar_add_hint">Закреплённые приложения открываются в изолированных панелях</string>
     <string name="toast_max_tabs">Достигнут лимит вкладок</string>
     <string name="toast_bookmark_added">Закладка добавлена</string>
     <string name="toast_bookmark_exists">Закладка уже существует</string>
-    <string name="toast_sidebar_added">Добавлено в боковую панель</string>
-    <string name="toast_sidebar_exists">Уже есть в боковой панели</string>
+    <string name="toast_sidebar_added">Добавлено в приложения</string>
+    <string name="toast_sidebar_exists">Уже есть в приложениях</string>
     <string name="toast_download_started">Загрузка начата: %1$s</string>
     <string name="toast_blocked_count">Заблокировано запросов: %1$d</string>
     <string name="toast_download_denied">Для сохранения загрузок нужно разрешение на доступ к хранилищу</string>
@@ -48,7 +49,7 @@
     <string name="settings_theme">Тема</string>
     <string name="settings_language">Язык</string>
     <string name="settings_language_system">Как в системе</string>
-    <string name="settings_show_sidebar">Показывать левую боковую панель</string>
+    <string name="settings_show_sidebar">Показывать кнопку приложений</string>
     <string name="settings_search_engine">Поисковая система</string>
     <string name="settings_custom_search">Свой URL поиска (используйте {query})</string>
     <string name="settings_home_url">URL домашней страницы</string>
@@ -86,7 +87,7 @@
     <string name="settings_clear_data">Очистить данные браузера</string>
     <string name="settings_clear_data_desc">Cookies/данные сайтов, HTTP-кэш, история и изолированные профили панелей</string>
     <string name="settings_clear_done">Данные браузера очищены</string>
-    <string name="settings_about_text">Gloom для Android — настраиваемый браузер с упором на приватность и левой боковой панелью закреплённых приложений, открывающихся в изолированных телефонных оверлей-панелях. Без телеметрии и аналитики. Профили WebView изолируют cookies и хранилище сайтов для каждой панели, когда это поддерживается системным WebView; сеть Android использует системное подключение (настройки прокси настольной версии не применяются).</string>
+    <string name="settings_about_text">Gloom для Android — быстрый настраиваемый браузер с упором на приватность: закреплённые приложения открываются в изолированных оверлей-панелях, есть переключатель вкладок, режим инкогнито и встроенная блокировка рекламы. Без телеметрии и аналитики. Вкладки инкогнито не попадают в историю и не восстанавливаются при запуске, а при поддержке системным WebView используют временный профиль; сеть Android использует системное подключение (настройки прокси настольной версии не применяются).</string>
     <string name="settings_version">Версия %1$s</string>
     <string name="common_save">Сохранить</string>
     <string name="common_cancel">Отмена</string>
@@ -101,10 +102,10 @@
     <string name="close_tabs_title">Закрыть Gloom?</string>
     <string name="close_tabs_message">Открыто вкладок: %1$d.</string>
     <string name="close_tabs_exit">Закрыть</string>
-    <string name="sidebar_add_title">Добавить в боковую панель</string>
+    <string name="sidebar_add_title">Добавить приложение</string>
     <string name="sidebar_add_name">Название</string>
     <string name="sidebar_add_url">URL</string>
-    <string name="sidebar_remove_title">Удалить из боковой панели?</string>
+    <string name="sidebar_remove_title">Удалить из приложений?</string>
     <string name="sidebar_remove_message">%1$s будет удалён из списка закреплённых приложений.</string>
     <string name="bookmark_add_title">Добавить закладку</string>
     <string name="bookmark_add_name">Название</string>
@@ -122,4 +123,19 @@
     <string name="theme_rose">Роза</string>
     <string name="theme_nord">Nord</string>
     <string name="theme_vault">Хранилище</string>
+
+    <string name="apps_button">Приложения</string>
+    <string name="apps_subtitle">Закреплённые сайты открываются в изолированных панелях поверх страницы.</string>
+    <string name="tabs_title">Вкладки</string>
+    <string name="tabs_new">Новая вкладка</string>
+    <string name="tabs_new_incognito">Инкогнито</string>
+    <string name="panel_open_tab">Открыть во вкладке браузера</string>
+    <string name="common_close">Закрыть</string>
+    <string name="menu_new_incognito">Новая вкладка инкогнито</string>
+    <string name="menu_close_incognito">Закрыть вкладки инкогнито</string>
+    <string name="address_hint_incognito">Поиск в инкогнито</string>
+    <string name="start_incognito_title">Инкогнито</string>
+    <string name="start_incognito_note">Gloom не сохраняет историю, cookies и данные сайтов из вкладок инкогнито. Закройте их, чтобы завершить приватный сеанс.</string>
+    <string name="tab_title_incognito">Gloom Инкогнито</string>
+
 </resources>

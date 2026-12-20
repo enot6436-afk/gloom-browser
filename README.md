@@ -4,7 +4,7 @@ Gloom is a customizable, privacy-focused web browser: a Linux desktop applicatio
 built with Python and PySide6 (QtWebEngine), plus a native Android port built with
 Java and Android WebView (`android/`).
 
-Status: S5.2 + UI/settings/setup polish + S6.1 browser features + S7 deep customization + local new-tab start page + animated interactive transparent Gloom G-icon brand mark + uniform fixed-width tabs, full-size Appearance theme gallery, built-in Chrome Web Store with one-click Manifest V3 extension installs, the S7.9 Websites/network/new-tab settings pack, Linux packaging/distribution, and the native Android port (debug APK builds and was exercised on an Android 15 emulator). See `STATUS.md` and `ROADMAP.md`.
+Status: S5.2 + UI/settings/setup polish + S6.1 browser features + S7 deep customization + local new-tab start page + animated interactive transparent Gloom G-icon brand mark + uniform fixed-width tabs, full-size Appearance theme gallery, built-in Chrome Web Store with one-click Manifest V3 extension installs, the S7.9 Websites/network/new-tab settings pack, Linux packaging/distribution, and the native Android port (now a phone-first mobile UI with bottom navigation, apps drawer, tab switcher, fullscreen video, real incognito mode and a published GitHub release). See `STATUS.md` and `ROADMAP.md`.
 
 ## Requirements
 
@@ -50,34 +50,44 @@ close.
 ## Android version (native WebView port)
 
 A native Android edition of Gloom lives in `android/`: Java + Android WebView,
-package `com.gloom.browser`, version `0.2.0`, `minSdk 26` (Android 8.0),
-`compileSdk`/`targetSdk 36`. It keeps the Gloom identity and works offline-first:
+package `com.gloom.browser`, version `0.3.0`, `minSdk 26` (Android 8.0),
+`compileSdk`/`targetSdk 36`. It is a proper mobile browser with its own phone-first
+chrome (not a scaled-down desktop window) and keeps the Gloom identity:
 
-- **Browser shell**: tab strip (up to 16 tabs, close `×`, session restore, new-tab
-  mode Gloom Start / Home / Blank, close confirmation), address bar with search
-  engines (DuckDuckGo, Google, Bing, Yandex, Startpage, Custom `{query}` URL) and
-  URL normalization, back/forward/reload/stop, system share sheet, links from other
-  apps, external URL schemes.
-- **Left sidebar with phone overlay panels**: same 8 default pinned apps (YouTube,
-  Telegram, WhatsApp, TikTok, Instagram, Discord, Spotify, Twitch) with the bundled
-  original brand icons, plus `+` to add an app (name/URL) and long-press to remove.
-  Tapping an icon opens a narrow phone-like overlay WebView above the page (it does
-  not resize the page); tap the icon again, `×`, or Back to close. Each panel
-  requests an isolated WebView profile (`ProfileStore` / `androidx.webkit`
-  `WebViewCompat.setProfile`, named `panel_<id>`) and a mobile viewport.
-- **Built-in adblock**: offline host/domain + path blocklist for subresources and
-  injected cosmetic CSS hiding (generic ad widgets, YouTube ad containers), with a
-  live blocked-request counter in the menu and settings. Optional `DNT: 1` /
-  `Sec-GPC: 1` request headers, JavaScript, images, autoplay, local storage and
-  force-dark controls.
-- **Customization**: all 11 desktop themes (`android/app/src/main/assets/themes.json`,
-  generated from the desktop palettes), English / Russian / system language switch
-  (applies without restart), Gloom Start page (animated emblem, search, local
-  clock/date, pinned-app tiles, bookmark tiles, Home link, with toggles), bookmarks,
-  history, downloads via `DownloadManager` to public Downloads, clear cookies/site
-  data/cache/history, clear on exit, restore tabs.
-- **Settings dialog**: Appearance, General, Websites, Privacy & adblock, New tab
-  page, Data, About — every control is wired to real WebView settings or local data.
+- **Mobile shell**: top app bar with pinned-apps button, rounded address pill (site
+  icon, URL/search field that selects the whole address on tap, reload/stop) and
+  overflow menu; full-height page content; bottom navigation bar with Back, Forward,
+  Home, New tab `+` (long-press = incognito) and Tabs button with a live tab-count
+  badge.
+- **Tabs switcher**: tap the Tabs button for a 2-column card grid (site/start icon,
+  host, title, per-tab close, accent border on the active tab, incognito cards in
+  purple) with **New tab** and **Incognito** actions at the bottom. Up to 16 tabs,
+  session restore (normal tabs only), new-tab modes Gloom Start / Home / Blank and
+  close confirmation.
+- **Pinned apps drawer**: the top-left button slides in a 3-column drawer of the 8
+  default pinned apps (YouTube, Telegram, WhatsApp, TikTok, Instagram, Discord,
+  Spotify, Twitch) with the bundled original brand icons, `+ Add app` (name/URL) and
+  long-press to remove. Tapping an app opens a phone-like overlay WebView above the
+  page without resizing it, with a header (app icon/title, **open in browser tab**,
+  close). Panels request isolated WebView profiles (`panel_<id>`) and a mobile
+  viewport; Back or the header `×` closes the overlay.
+- **Incognito mode**: open via menu, tab switcher or long-press `+`. Incognito tabs
+  use dark purple chrome, a dedicated hat icon/start page with a private-mode note,
+  never record history, are never saved/restored in the session, and use a temporary
+  WebView profile (`gloom_incognito_<timestamp>`, feature-gated on `MULTI_PROFILE`).
+  Closing the last incognito tab (or **Close incognito tabs** in the menu) purges its
+  cookies/storage immediately; leftover temporary profiles are deleted on next launch.
+- **Built-in adblock**: offline host/domain + path blocklist for subresources plus
+  injected cosmetic CSS (generic ad widgets, YouTube ad containers), with a live
+  blocked-request counter in the menu and settings. Optional `DNT: 1` / `Sec-GPC: 1`
+  request headers, JavaScript, images, autoplay, local storage and force-dark controls.
+- **Customization**: all 11 desktop themes (`android/app/src/main/assets/themes.json`),
+  English / Russian / system language switch, Gloom Start page (animated emblem,
+  search, local clock/date, pinned-app tiles, bookmark tiles, Home link, toggles),
+  bookmarks, history, downloads via `DownloadManager`, share sheet, external links,
+  clear cookies/site data/cache/history, clear on exit and restore tabs.
+- **Settings dialog**: Appearance, General, Websites, Privacy & adblock, New tab page,
+  Data, About — every control is wired to real WebView settings or local data.
 
 Build and install:
 
@@ -90,9 +100,10 @@ cd /home/void/My-Broyzer/android
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The debug APK is signed with the default Android debug key. `android/local.properties`,
-`.gradle/` and `build/` are git-ignored. Static checks for Android resources/strings are
-part of the stdlib test suite:
+Prebuilt artifacts (debug-signed Android APK and Linux wheel) are attached to
+GitHub Releases for tags such as `v0.3.0`. The debug APK is signed with the default
+Android debug key. `android/local.properties`, `.gradle/` and `build/` are git-ignored.
+Static checks for Android resources/strings are part of the stdlib test suite:
 
 ```bash
 .venv/bin/python -m unittest discover -s tests -v
@@ -104,14 +115,19 @@ Android-specific behavior and limits:
   `gloom_data`); web profiles live in the app's WebView data directory. No telemetry,
   no startup network requests beyond the page/tab you open; the start page is
   self-contained inline HTML with embedded bundled icons.
-- Sidebar isolation depends on the system WebView supporting Multi-Profile and custom
-  request headers (`Multi-Profile` feature of modern Android System WebView). On older
-  WebViews the panel still opens in a mobile viewport but shares the default WebView
-  session. Force-dark and header support are likewise feature-gated.
+- Panel isolation, incognito profiles and custom request headers depend on
+  feature support in the installed System WebView (`MULTI_PROFILE`,
+  `CUSTOM_REQUEST_HEADERS`). On older WebViews panels still open in a mobile viewport
+  but share the default session, incognito tabs still skip history/session
+  persistence but cannot use a separate profile, and headers/force-dark stay
+  gracefully disabled.
 - Desktop-only features are not present in Android WebView: proxy modes, the Chrome
   Web Store extension installer, hotkey remapping, and PDF export.
 - Android 10+ downloads go to public Downloads through `DownloadManager` without
   storage permission; Android 8/9 request storage permission on the first download.
+- The APK attached to releases is debug-signed; release signing/AAB/Play metadata
+  are not set up. Verified on an Android 15 (API 35) x86_64 emulator; real-device QA
+  across OEM WebViews/Android 8-14 is still recommended.
 
 ## Run (development)
 

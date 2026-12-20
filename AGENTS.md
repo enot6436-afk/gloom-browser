@@ -56,17 +56,17 @@ Gloom is a customizable, privacy-focused desktop web browser inspired by Opera G
   tools/                 # gen_themes.py theme generator
   tests/                 # stdlib unittest core/smoke tests (+ Android resource checks)
   android/               # native Android port (Java + WebView, Gradle wrapper)
-    app/src/main/java/com/gloom/browser/  # MainActivity, StartPage, Settings, ThemeManager, BrowserData, AdBlocker, UrlHelper
+    app/src/main/java/com/gloom/browser/  # MainActivity (mobile chrome, tabs, drawer, overlays, incognito, fullscreen), StartPage, Settings, ThemeManager, BrowserData, AdBlocker, UrlHelper
     app/src/main/assets/                 # themes.json, brand icons, gloom_icon.png
-    app/src/main/res/                    # layout, values/values-ru strings, styles, icons
-    app/build.gradle                     # namespace com.gloom.browser, SDK 36, minSdk 26, androidx.webkit
+    app/src/main/res/                    # activity_main.xml (mobile layout), drawable/ vector icons, values/values-ru strings, styles
+    app/build.gradle                     # namespace com.gloom.browser, version 0.3.0, SDK 36, minSdk 26, androidx.webkit
 ```
 
 Runtime user data (not in repo):
 - Config: `~/.config/gloom/config.toml` (or equivalent XDG config dir)
 - Data/profiles: `~/.local/share/gloom/`
 - Sidebar panel profiles: `~/.local/share/gloom/panels/<id>/`
-- Android: app-private SharedPreferences (`gloom_settings`, `gloom_data`) and WebView profile data on device
+- Android: app-private SharedPreferences (`gloom_settings`, `gloom_data`) and WebView profile data on device (default profile, isolated `panel_<id>` profiles, temporary `gloom_incognito_*` profiles wiped on close/next launch)
 
 ## How to run / check (Linux)
 Use the project venv when it exists. Preferred commands:
@@ -94,7 +94,7 @@ ANDROID_HOME=/home/void/Android/Sdk ./gradlew assembleDebug
 # APK: android/app/build/outputs/apk/debug/app-debug.apk
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
-Android resource/string parity tests run as part of `unittest discover` (`tests/test_android_resources.py`).
+Android resource/string parity and mobile layout/icon checks run as part of `unittest discover` (`tests/test_android_resources.py`). Prebuilt APK/wheel artifacts are attached to GitHub Releases (e.g. `v0.3.0`); do not commit binaries to git.
 
 If you add dependencies or change run commands, update this section and `README.md` in the same session.
 

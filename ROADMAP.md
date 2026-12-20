@@ -194,8 +194,17 @@ Mark checkboxes only when the acceptance criteria are met and `STATUS.md` is upd
   - **Acceptance**: builds a working APK, runs on Android without crashes, core flows work, all app strings localized en/ru, no telemetry, no new network startup dependencies, architecture rules (overlay panel, per-panel isolation when supported, built-in adblock) preserved.
   - Verified: `gradle assembleDebug` / `./gradlew assembleDebug` BUILD SUCCESSFUL; installed on Android 15 (API 35) x86_64 emulator; start page rendered with bundled icons; sidebar YouTube panel loaded in overlay with isolated profile request (blocked counter 2); menu, settings dialog, theme switch Dark → Ocean → Light, language switch ru (full UI + start page localized), address navigation to example.com, panel close/reopen, status/nav bar contrast fix all exercised via adb screenshots/UI dumps with no FATAL exceptions; `unittest discover` passes desktop tests + 3 Android resource checks (string parity, references, manifest/assets). Limits: per-panel profile isolation and custom headers are feature-gated on modern system WebView (graceful fallback); no proxy/extension store/PDF export/hotkey remapping on Android.
 
+- [x] **S8.2 Mobile redesign: phone-first browser UI, incognito mode, fullscreen video, GitHub release**
+  - **Mobile shell**: top app bar (apps button, rounded address pill with site icon, reload/stop, overflow), full-width content WebView, bottom navigation (Back, Forward, Home, New tab `+`, Tabs with count badge); custom stroke vector icons replace media-style glyphs; tapping the address selects the whole URL.
+  - **Pinned apps drawer**: slide-in 3-column drawer with brand icons, `+ Add app`, long-press remove; app opens a phone-like overlay panel over content with header, **open in browser tab** and close; isolated `panel_<id>` profiles preserved.
+  - **Tabs switcher + bottom-sheet menu**: 2-column tab cards with close/active/incognito states and New tab / Incognito footer buttons; rounded bottom-sheet menu (and bookmarks/history sheets) with blocked counter, incognito actions and settings.
+  - **Incognito mode**: purple chrome + hat start page and search; no history recording, no session save/restore; temporary WebView profile (`gloom_incognito_*`) purged on closing last incognito tab and stale profiles cleaned at startup (feature-gated on `MULTI_PROFILE`, storage wipe fallback).
+  - **Fullscreen video**: WebChromeClient fullscreen in both tabs and panels, landscape + immersive bars, Back exits, theme chrome restored on exit.
+  - **Release**: version `0.3.0` (versionCode 2), Python package `0.3.0` + rebuilt wheel, GitHub Release `v0.3.0` with debug APK and wheel.
+  - Acceptance: builds a working APK, all new interactions verified on emulator without crashes, every control works, en/ru parity, no telemetry, release notes stay product-focused, architecture decisions preserved, docs/status updated.
+
 ## Post-MVP ideas (not in current scope)
-- **Mobile version:** adapt Gloom for phone (touch-friendly UI) while keeping the same product identity — implemented as the native Android port in Phase 8 (S8.1); iOS/desktop sync remain future ideas.
+- **Mobile version:** adapt Gloom for phone (touch-friendly UI) while keeping the same product identity — implemented as the native Android port in Phase 8 (S8.1) and redesigned as a phone-first mobile browser in S8.2; iOS/desktop sync remain future ideas.
 - **Gloom account + sync (PC/phone):** optional account to sync one browser profile across devices.
   - Pair/login via QR code (e.g. authorize phone from desktop session).
   - Sync open tabs/session (transfer currently open PC tabs to phone and back).
