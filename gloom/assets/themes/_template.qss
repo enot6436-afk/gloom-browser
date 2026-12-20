@@ -1,0 +1,227 @@
+* { outline: 0; }
+QMainWindow, QDialog { background-color: @BG@; color: @TEXT@; }
+QWidget#gloom-central, QWidget#gloom-content { background-color: @BG@; }
+
+QMenuBar { background-color: @SURFACE@; color: @MUTED@; border-bottom: 1px solid @BORDER@; padding: 3px 8px; spacing: 2px; }
+QMenuBar::item { background: transparent; color: @MUTED@; padding: 5px 10px; border-radius: 7px; font-size: 12px; }
+QMenuBar::item:selected { background-color: @HOVER@; color: @TEXT@; }
+QMenuBar::item:pressed { background-color: @ACCENT_DIM@; color: @TEXT@; }
+QMenu { background-color: @CARD@; color: @TEXT@; border: 1px solid @BORDER@; border-radius: 10px; padding: 6px; }
+QMenu::item { padding: 7px 24px 7px 12px; border-radius: 6px; background: transparent; }
+QMenu::item:selected { background-color: @ACCENT_DIM@; color: @TEXT@; }
+QMenu::item:disabled { color: @MUTED@; }
+QMenu::separator { height: 1px; background-color: @BORDER@; margin: 5px 8px; }
+QToolTip { background-color: @CARD@; color: @TEXT@; border: 1px solid @ACCENT@; border-radius: 6px; padding: 5px 8px; font-size: 12px; }
+
+QToolBar#gloom-nav { background-color: @SURFACE@; border: none; border-bottom: 1px solid @BORDER@; padding: 5px 10px; spacing: 4px; }
+QToolBar#gloom-nav::separator { width: 1px; background-color: @BORDER@; margin: 6px 4px; }
+QToolBar#gloom-nav QToolButton { background-color: transparent; color: @TEXT@; border: 1px solid transparent; border-radius: 10px; padding: 6px; min-width: 22px; min-height: 22px; }
+QToolBar#gloom-nav QToolButton:hover { background-color: @HOVER@; border-color: @BORDER2@; }
+QToolBar#gloom-nav QToolButton:pressed { background-color: @ACCENT_DIM@; border-color: @ACCENT@; }
+QToolBar#gloom-nav QToolButton:disabled { background-color: transparent; border-color: transparent; }
+QToolBar#gloom-nav QToolButton#gloom-newtab { background-color: @ACCENT@; border-color: @ACCENT@; border-radius: 10px; }
+QToolBar#gloom-nav QToolButton#gloom-newtab:hover { background-color: @ACCENT2@; border-color: @ACCENT2@; }
+QToolBar#gloom-nav QToolButton#gloom-menu-button { background-color: transparent; color: @TEXT@; border: 1px solid transparent; border-radius: 10px; padding: 2px 8px 4px 8px; font-size: 18px; font-weight: 600; min-width: 26px; min-height: 26px; }
+QToolButton#gloom-menu-button::menu-indicator { image: none; width: 0; }
+QToolBar#gloom-nav QToolButton#gloom-menu-button:hover { background-color: @HOVER@; border-color: @BORDER2@; color: @ACCENT@; }
+QToolBar#gloom-nav QToolButton#gloom-menu-button:pressed { background-color: @ACCENT_DIM@; border-color: @ACCENT@; }
+
+QLineEdit, QSpinBox, QComboBox, QTextEdit { background-color: @BG@; color: @TEXT@; border: 1px solid @BORDER@; border-radius: 8px; padding: 6px 10px; selection-background-color: @ACCENT@; selection-color: @ON_ACCENT@; }
+QSpinBox { padding-right: 28px; }
+QSpinBox::up-button { subcontrol-origin: border; subcontrol-position: top right; width: 22px; border: none; border-left: 1px solid @BORDER@; border-top-right-radius: 8px; background-color: @CARD@; }
+QSpinBox::down-button { subcontrol-origin: border; subcontrol-position: bottom right; width: 22px; border: none; border-left: 1px solid @BORDER@; border-bottom-right-radius: 8px; background-color: @CARD@; }
+QSpinBox::up-button:hover, QSpinBox::down-button:hover { background-color: @HOVER@; }
+QSpinBox::up-arrow { image: url(@ASSETS@/spin_up.png); width: 9px; height: 9px; }
+QSpinBox::down-arrow { image: url(@ASSETS@/spin_down.png); width: 9px; height: 9px; }
+QLineEdit:hover, QSpinBox:hover, QComboBox:hover { border-color: @BORDER2@; }
+QLineEdit:focus, QSpinBox:focus, QComboBox:focus, QTextEdit:focus { border: 1px solid @ACCENT@; }
+QLineEdit:disabled, QSpinBox:disabled, QComboBox:disabled { color: @MUTED@; background-color: @SURFACE@; }
+QLineEdit#gloom-address { background-color: @BG@; border: 1px solid @BORDER@; border-radius: 15px; padding: 4px 14px; font-size: 13px; min-height: 20px; }
+QLineEdit#gloom-address:hover { border-color: @BORDER2@; }
+QLineEdit#gloom-address:focus { border: 1px solid @ACCENT@; background-color: @SURFACE@; }
+QComboBox { padding-right: 28px; }
+QComboBox::drop-down { subcontrol-origin: padding; subcontrol-position: top right; width: 24px; border: none; background: transparent; }
+QComboBox::down-arrow { image: url(@ASSETS@/spin_down.png); width: 10px; height: 10px; }
+QComboBox QAbstractItemView { background-color: @CARD@; color: @TEXT@; border: 1px solid @BORDER@; border-radius: 8px; selection-background-color: @ACCENT_DIM@; selection-color: @TEXT@; outline: 0; }
+
+QWidget#gloom-tabstrip { background-color: @SURFACE@; border-bottom: 1px solid @BORDER@; }
+QTabBar#gloom-tabbar { background-color: transparent; qproperty-drawBase: 0; }
+QTabWidget#gloom-tabs { background-color: @BG@; border: none; }
+QTabWidget#gloom-tabs::pane { border: none; background-color: @BG@; }
+QTabBar { background-color: @SURFACE@; qproperty-drawBase: 0; }
+QTabBar::tab { background-color: transparent; color: @MUTED@; border: 1px solid transparent; border-top: 2px solid transparent; border-radius: 9px; padding: 6px 8px 6px 12px; margin: 6px 2px; min-width: 148px; font-size: 12px; font-weight: 500; }
+QTabBar::tab:first { margin-left: 0; }
+QTabBar::tab:hover { background-color: @HOVER@; color: @TEXT@; border-color: @BORDER@; border-top-color: transparent; }
+QTabBar::tab:selected { background-color: @CARD@; color: @TEXT@; border: 1px solid @BORDER@; border-top: 2px solid @ACCENT@; font-weight: 600; }
+QTabBar::close-button { subcontrol-position: right; border-radius: 6px; margin: 2px; }
+QTabBar::close-button:hover { background-color: @ACCENT@; }
+QTabBar QToolButton#gloom-tab-close { background-color: transparent; color: @MUTED@; border: none; border-radius: 8px; padding: 0; margin: 0; font-size: 13px; font-weight: 800; }
+QTabBar QToolButton#gloom-tab-close:hover { background-color: @ACCENT@; color: @ON_ACCENT@; }
+QToolButton#gloom-tab-add { background-color: transparent; color: @ACCENT@; border: 1px solid transparent; border-radius: 9px; padding: 0 0 2px 0; margin: 0; font-size: 19px; font-weight: 600; }
+QToolButton#gloom-tab-add:hover { background-color: @ACCENT_SOFT@; border-color: @ACCENT@; color: @ACCENT@; }
+QToolButton#gloom-tab-add:pressed { background-color: @ACCENT_DIM@; border-color: @ACCENT@; color: @ACCENT@; }
+
+QFrame#gloom-find-bar { background-color: @SURFACE@; border-top: 1px solid @BORDER@; }
+QLineEdit#gloom-find-edit { background-color: @BG@; border: 1px solid @BORDER@; border-radius: 9px; padding: 5px 10px; font-size: 12px; min-height: 20px; }
+QLineEdit#gloom-find-edit:focus { border: 1px solid @ACCENT@; background-color: @SURFACE@; }
+QLabel#gloom-find-count { color: @MUTED@; font-size: 11px; }
+QToolButton#gloom-find-button { background-color: transparent; color: @TEXT@; border: 1px solid transparent; border-radius: 8px; font-size: 16px; font-weight: 700; padding: 0 0 2px 0; }
+QToolButton#gloom-find-button:hover { background-color: @HOVER@; border-color: @BORDER2@; color: @ACCENT@; }
+QWidget#gloom-bookmarks-bar { background-color: @SURFACE@; border-bottom: 1px solid @BORDER@; }
+QToolButton#gloom-bookmark-button { background-color: transparent; color: @TEXT@; border: 1px solid transparent; border-radius: 7px; padding: 3px 8px; font-size: 11px; }
+QToolButton#gloom-bookmark-button:hover { background-color: @HOVER@; border-color: @BORDER2@; }
+QLabel#gloom-bookmarks-hint { color: @MUTED@; font-size: 11px; padding: 2px 6px; }
+QPushButton#gloom-pill { background-color: @CARD@; color: @TEXT@; border: 1px solid @BORDER@; border-radius: 10px; padding: 4px 12px; font-size: 11px; }
+QPushButton#gloom-pill:hover { border-color: @ACCENT@; background-color: @HOVER@; }
+QPushButton#gloom-pill:checked { background-color: @ACCENT_DIM@; border-color: @ACCENT@; color: @TEXT@; }
+QPushButton#gloom-lang { background-color: transparent; color: @MUTED@; border: 1px solid transparent; border-radius: 9px; padding: 4px 9px; font-size: 11px; }
+QPushButton#gloom-lang:hover { color: @TEXT@; background-color: @HOVER@; }
+QPushButton#gloom-lang:checked { background-color: @ACCENT_DIM@; border-color: @ACCENT@; color: @TEXT@; }
+
+QPushButton { background-color: @CARD@; color: @TEXT@; border: 1px solid @BORDER@; border-radius: 8px; padding: 6px 14px; }
+QPushButton:hover { background-color: @HOVER@; border-color: @BORDER2@; }
+QPushButton:pressed { background-color: @ACCENT_DIM@; }
+QPushButton#gloom-primary { background-color: @ACCENT@; color: @ON_ACCENT@; border: 1px solid @ACCENT@; font-weight: 700; }
+QPushButton#gloom-ghost { background-color: transparent; color: @MUTED@; border: 1px solid @BORDER@; padding: 6px 16px; }
+QPushButton#gloom-ghost:hover { background-color: @HOVER@; color: @TEXT@; border-color: @BORDER2@; }
+QPushButton#gloom-danger { background-color: transparent; color: @ACCENT@; border: 1px solid @BORDER@; font-weight: 600; }
+QPushButton#gloom-danger:hover { background-color: @ACCENT_DIM@; border-color: @ACCENT@; color: @TEXT@; }
+QPushButton:disabled { color: @MUTED@; background-color: @SURFACE@; }
+QPushButton:default { background-color: @ACCENT@; color: @ON_ACCENT@; border: 1px solid @ACCENT@; font-weight: 700; }
+QPushButton#gloom-primary:hover, QPushButton:default:hover { background-color: @ACCENT2@; border-color: @ACCENT2@; }
+QPushButton#gloom-primary:pressed, QPushButton:default:pressed { background-color: @ACCENT_DIM@; color: @TEXT@; }
+QToolButton { background-color: transparent; color: @TEXT@; border: 1px solid transparent; border-radius: 8px; padding: 4px; }
+QToolButton:hover { background-color: @HOVER@; border-color: @BORDER2@; }
+
+QListWidget, QTreeWidget, QTableWidget { background-color: @BG@; color: @TEXT@; border: 1px solid @BORDER@; border-radius: 10px; padding: 4px; outline: 0; }
+QListWidget::item { padding: 7px 9px; border-radius: 7px; color: @TEXT@; }
+QListWidget::item:hover { background-color: @HOVER@; }
+QListWidget::item:selected { background-color: @ACCENT_DIM@; color: @TEXT@; }
+
+QGroupBox { background-color: @CARD@; border: 1px solid @BORDER@; border-radius: 12px; margin-top: 16px; padding: 16px 12px 12px 12px; font-weight: 600; }
+QGroupBox::title { subcontrol-origin: margin; subcontrol-position: top left; left: 12px; padding: 0 6px; background-color: @BG@; color: @ACCENT@; font-size: 11px; font-weight: 800; }
+QCheckBox, QRadioButton { color: @TEXT@; spacing: 8px; }
+QCheckBox::indicator { width: 16px; height: 16px; border: 2px solid @BORDER2@; border-radius: 5px; background-color: @BG@; }
+QCheckBox::indicator:hover { border-color: @ACCENT@; }
+QCheckBox::indicator:checked { background-color: @ACCENT@; border-color: @ACCENT@; image: url(@ASSETS@/check.png); }
+QRadioButton::indicator { width: 14px; height: 14px; border: 2px solid @BORDER2@; border-radius: 9px; background-color: @BG@; }
+QRadioButton::indicator:hover { border-color: @ACCENT@; }
+QRadioButton::indicator:checked { border: 2px solid @ACCENT@; background-color: @ACCENT@; }
+
+QProgressBar { background-color: @BG@; color: @TEXT@; border: 1px solid @BORDER@; border-radius: 6px; text-align: center; height: 10px; }
+QProgressBar::chunk { background-color: @ACCENT@; border-radius: 5px; }
+
+QScrollBar:vertical { background: transparent; width: 10px; margin: 2px; }
+QScrollBar::handle:vertical { background-color: @BORDER2@; border-radius: 4px; min-height: 24px; }
+QScrollBar::handle:vertical:hover { background-color: @ACCENT@; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { background: transparent; }
+QScrollBar:horizontal { background: transparent; height: 10px; margin: 2px; }
+QScrollBar::handle:horizontal { background-color: @BORDER2@; border-radius: 4px; min-width: 24px; }
+QScrollBar::handle:horizontal:hover { background-color: @ACCENT@; }
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; }
+QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal { background: transparent; }
+
+#gloom-sidebar { background-color: @SURFACE@; border-right: 1px solid @BORDER@; }
+QWidget#gloom-logo { background: transparent; border: none; }
+QWidget#gloom-dialog-icon { background: transparent; border: none; }
+QFrame#gloom-sidebar-divider { background-color: @BORDER@; border: none; min-height: 1px; max-height: 1px; margin: 2px 4px; }
+QToolButton#gloom-sidebar-app { background-color: @CARD@; color: @TEXT@; border: 1px solid @BORDER@; border-radius: 12px; padding: 0; font-size: 13px; font-weight: 700; }
+QToolButton#gloom-sidebar-app:hover { background-color: @HOVER@; border-color: @BORDER2@; }
+QToolButton#gloom-sidebar-app:checked { background-color: @ACCENT_DIM@; border: 1px solid @ACCENT@; color: @TEXT@; }
+QToolButton#gloom-sidebar-app[appEnabled="false"] { background-color: transparent; color: @MUTED@; border: 1px dashed @BORDER@; }
+QToolButton#gloom-sidebar-add, QToolButton#gloom-sidebar-add-tab { background-color: transparent; color: @MUTED@; border: 1px dashed @BORDER2@; border-radius: 12px; font-size: 19px; font-weight: 600; padding: 0; }
+QToolButton#gloom-sidebar-add:hover, QToolButton#gloom-sidebar-add-tab:hover { background-color: @ACCENT_DIM@; color: @ACCENT@; border: 1px dashed @ACCENT@; }
+QToolButton#gloom-sidebar-add:pressed, QToolButton#gloom-sidebar-add-tab:pressed { background-color: @ACCENT@; color: @ON_ACCENT@; }
+QToolButton#gloom-sidebar-settings { background-color: transparent; border: 1px solid transparent; border-radius: 12px; padding: 5px; }
+QToolButton#gloom-sidebar-settings:hover { background-color: @HOVER@; border-color: @BORDER2@; }
+QScrollArea#gloom-sidebar-scroll, QWidget#gloom-sidebar-apps { background: transparent; border: none; }
+QScrollArea#gloom-sidebar-scroll QScrollBar:vertical { background: transparent; width: 2px; margin: 0; }
+QScrollArea#gloom-sidebar-scroll QScrollBar::handle:vertical { background-color: @BORDER2@; border-radius: 1px; min-height: 16px; }
+QScrollArea#gloom-sidebar-scroll QScrollBar::add-line:vertical, QScrollArea#gloom-sidebar-scroll QScrollBar::sub-line:vertical { height: 0; }
+QScrollArea#gloom-sidebar-scroll QScrollBar::add-page:vertical, QScrollArea#gloom-sidebar-scroll QScrollBar::sub-page:vertical { background: transparent; }
+QDialog#gloom-app-picker { background-color: @BG@; }
+QScrollArea#gloom-picker-scroll { background-color: transparent; border: none; }
+QWidget#gloom-picker-content { background-color: transparent; }
+QLabel#gloom-picker-section { color: @ACCENT@; font-size: 11px; font-weight: 800; padding: 4px 2px 2px 2px; }
+QLabel#gloom-picker-empty { color: @MUTED@; font-size: 12px; padding: 8px 4px; }
+QPushButton#gloom-picker-item { background-color: @CARD@; color: @TEXT@; border: 1px solid @BORDER@; border-radius: 10px; padding: 6px 12px; text-align: left; font-size: 12px; font-weight: 550; }
+QPushButton#gloom-picker-item:hover { background-color: @HOVER@; border-color: @ACCENT@; }
+QPushButton#gloom-picker-item:pressed { background-color: @ACCENT_DIM@; }
+QPushButton#gloom-picker-custom { background-color: transparent; color: @MUTED@; border: 1px solid @BORDER@; border-radius: 9px; padding: 5px 12px; font-size: 11px; }
+QPushButton#gloom-picker-custom:hover { color: @TEXT@; border-color: @BORDER2@; background-color: @HOVER@; }
+
+#gloom-sidebar-app-panel { background-color: @CARD@; border: 1px solid @ACCENT@; border-radius: 18px; }
+QLabel#gloom-panel-title { color: @TEXT@; font-size: 14px; font-weight: 700; padding: 1px 4px; }
+QToolButton#gloom-panel-close { background-color: @BG@; color: @MUTED@; border: 1px solid @BORDER@; border-radius: 12px; font-size: 14px; font-weight: 700; padding: 0; }
+QToolButton#gloom-panel-close:hover { background-color: @ACCENT@; border-color: @ACCENT@; color: @ON_ACCENT@; }
+QLabel#gloom-panel-status { color: @MUTED@; font-size: 11px; padding: 0 4px 1px 4px; }
+
+QDialog#gloom-settings-dialog { background-color: @BG@; }
+QWidget#gloom-settings-tab-host { background-color: @BG@; }
+QFrame#gloom-settings-topbar { background-color: @SURFACE@; border-bottom: 1px solid @BORDER@; }
+QFrame#gloom-settings-nav { background-color: @SURFACE@; border-right: 1px solid @BORDER@; }
+QListWidget#gloom-settings-nav-list { background-color: transparent; border: none; padding: 16px 12px; }
+QListWidget#gloom-settings-nav-list::item { padding: 11px 14px; border-radius: 10px; color: @TEXT@; font-size: 13px; }
+QListWidget#gloom-settings-nav-list::item:hover { background-color: @HOVER@; }
+QListWidget#gloom-settings-nav-list::item:selected { background-color: @ACCENT_DIM@; color: @ACCENT@; font-weight: 700; }
+QWidget#gloom-settings-page, QWidget#gloom-settings-page-inner { background-color: transparent; }
+QLabel#gloom-accent-swatch { border: 1px solid @BORDER@; border-radius: 8px; }
+QFrame#gloom-settings-row { background-color: transparent; }
+QLabel#gloom-settings-info { background-color: @CARD@; color: @MUTED@; border: 1px solid @BORDER@; border-radius: 10px; padding: 10px 12px; font-size: 11px; }
+QLabel#gloom-settings-result { color: @ACCENT@; font-size: 11px; font-weight: 600; }
+QFrame#gloom-settings-footer { background-color: @SURFACE@; border-top: 1px solid @BORDER@; }
+QScrollArea#gloom-settings-scroll { background-color: transparent; border: none; }
+QWidget#gloom-settings-content { background-color: transparent; }
+QDialog#gloom-wizard { background-color: @BG@; border: 1px solid @BORDER@; }
+QLabel#gloom-wizard-title { color: @TEXT@; font-size: 26px; font-weight: 800; }
+QLabel#gloom-wizard-subtitle { color: @MUTED@; font-size: 12px; font-weight: 500; }
+QFrame#gloom-wizard-divider { background-color: @BORDER@; border: none; }
+QLabel#gloom-wizard-intro { color: @MUTED@; font-size: 12px; padding: 0 0 2px 0; }
+QLabel#gloom-setup-section { color: @TEXT@; font-size: 13px; font-weight: 800; padding: 1px 2px; }
+QLabel#gloom-setup-hint { color: @MUTED@; font-size: 11px; }
+QFrame#gloom-setup-panel { background-color: @SURFACE@; border: 1px solid @BORDER@; border-radius: 14px; }
+QFrame#gloom-preset-card { background-color: @CARD@; border: 1px solid @BORDER@; border-radius: 12px; }
+QFrame#gloom-preset-card:hover { background-color: @HOVER@; border-color: @BORDER2@; }
+QFrame#gloom-preset-card[selected="true"] { background-color: @ACCENT_SOFT@; border: 1px solid @ACCENT@; }
+QFrame#gloom-preset-card QRadioButton { color: @TEXT@; font-size: 13px; font-weight: 700; spacing: 0; }
+QFrame#gloom-preset-card QRadioButton::indicator { width: 0; height: 0; border: none; background: transparent; image: none; }
+QLabel#gloom-preset-icon { background-color: @ACCENT_SOFT@; border: 1px solid @BORDER@; border-radius: 9px; }
+QLabel#gloom-preset-desc { color: @MUTED@; font-size: 10px; }
+QFrame#gloom-preset-card[selected="true"] QLabel#gloom-preset-desc { color: @TEXT@; }
+QToolButton#gloom-theme-card { background-color: @CARD@; color: @TEXT@; border: 1px solid @BORDER@; border-radius: 12px; padding: 8px 8px 10px 8px; font-size: 12px; font-weight: 600; }
+QToolButton#gloom-theme-card:hover { background-color: @HOVER@; border-color: @BORDER2@; }
+QToolButton#gloom-theme-card:checked { background-color: @ACCENT_SOFT@; border: 2px solid @ACCENT@; color: @ACCENT@; }
+QListWidget#gloom-extensions-list { background-color: @CARD@; border: 1px solid @BORDER@; border-radius: 10px; padding: 6px; }
+QListWidget#gloom-extensions-list::item { padding: 9px 10px; border-radius: 8px; }
+QListWidget#gloom-extensions-list::item:hover { background-color: @HOVER@; }
+QPushButton#gloom-store-chip { background-color: @CARD@; color: @TEXT@; border: 1px solid @BORDER@; border-radius: 12px; padding: 4px 12px; font-size: 11px; font-weight: 600; }
+QPushButton#gloom-store-chip:hover { background-color: @ACCENT_SOFT@; border-color: @ACCENT@; color: @TEXT@; }
+QPushButton#gloom-store-chip:pressed { background-color: @ACCENT_DIM@; }
+QListWidget#gloom-store-list { background-color: @CARD@; border: 1px solid @BORDER@; border-radius: 10px; padding: 6px; }
+QListWidget#gloom-store-list::item { padding: 3px; border-radius: 8px; }
+QListWidget#gloom-store-list::item:hover { background-color: @HOVER@; }
+QWidget#gloom-store-row, QWidget#gloom-theme-gallery, QWidget#gloom-extension-row { background-color: transparent; }
+QLabel#gloom-extension-name { color: @TEXT@; font-size: 13px; font-weight: 700; }
+QLabel#gloom-extension-desc { color: @MUTED@; font-size: 12px; }
+QLabel#gloom-extension-status { color: @ACCENT@; font-size: 11px; }
+QLabel#gloom-store-icon { background-color: @SURFACE@; border: 1px solid @BORDER@; border-radius: 9px; }
+QLabel#gloom-store-name { color: @TEXT@; font-size: 13px; font-weight: 700; }
+QLabel#gloom-store-meta { color: @ACCENT@; font-size: 11px; font-weight: 600; }
+QLabel#gloom-store-desc { color: @MUTED@; font-size: 11px; }
+QFrame#gloom-mode-card { background-color: @CARD@; border: 1px solid @BORDER@; border-radius: 12px; }
+QFrame#gloom-mode-card:hover { background-color: @HOVER@; border-color: @BORDER2@; }
+QFrame#gloom-mode-card[selected="true"] { background-color: @ACCENT_SOFT@; border: 1px solid @ACCENT@; }
+QFrame#gloom-mode-card QRadioButton { color: @TEXT@; font-size: 13px; font-weight: 700; spacing: 7px; }
+QLabel#gloom-mode-icon { background-color: @ACCENT_SOFT@; border: 1px solid @BORDER@; border-radius: 9px; }
+QLabel#gloom-mode-desc { color: @MUTED@; font-size: 10px; }
+QFrame#gloom-mode-card[selected="true"] QLabel#gloom-mode-desc { color: @TEXT@; }
+
+QDialog#gloom-dialog, QDialog#gloom-app-dialog { background-color: @BG@; }
+QFrame#gloom-dialog-header { background-color: @SURFACE@; border: 1px solid @BORDER@; border-radius: 12px; }
+QWidget#gloom-dialog-icon { background: transparent; border: none; }
+QLabel#gloom-dialog-title { color: @TEXT@; font-size: 18px; font-weight: 800; }
+QLabel#gloom-dialog-subtitle { color: @MUTED@; font-size: 12px; }
+QFrame#gloom-dialog-divider { background-color: @BORDER@; border: none; }
+QLabel#gloom-dialog-hint { color: @MUTED@; font-size: 11px; }
+QLabel#gloom-dialog-error { color: @ACCENT@; font-size: 11px; }

@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Gloom
+Name[ru]=Gloom
+Comment=Customizable, privacy-focused web browser
+Comment[ru]=Настраиваемый браузер с упором на приватность
+Exec=@EXEC@ %u
+Icon=gloom
+Terminal=false
+Categories=Network;WebBrowser;
+Keywords=browser;web;internet;privacy;
+Keywords[ru]=браузер;интернет;приватность;
+StartupNotify=true
+StartupWMClass=Gloom
+SingleMainWindow=true
