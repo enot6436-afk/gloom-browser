@@ -34,3 +34,11 @@ htmlcov/
 
 # Project local data (runtime lives in XDG dirs, not repo)
 *.log
+
+# Android (Gradle) build outputs / local SDK path
+android/.gradle/
+android/local.properties
+android/build/
+android/app/build/
+android/.idea/
+*.iml
