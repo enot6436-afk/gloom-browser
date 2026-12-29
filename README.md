@@ -1,4 +1,30 @@
+<div align="center">
+
 # Gloom
+
+**Customizable, privacy-focused web browser for Linux &amp; Android — темы, блокировка рекламы, инкогнито и расширения.**
+
+[![Release](https://img.shields.io/github/v/release/enot6436-afk/gloom-browser?display_name=tag&sort=semver)](https://github.com/enot6436-afk/gloom-browser/releases/latest)
+[![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Android-3DDC84?logo=android&logoColor=white)](https://github.com/enot6436-afk/gloom-browser/releases/latest)
+[![Python / PySide6](https://img.shields.io/badge/Linux-PySide6%20QtWebEngine-3776AB?logo=python&logoColor=white)](https://github.com/enot6436-afk/gloom-browser#install-on-linux)
+[![Android / WebView](https://img.shields.io/badge/Android-Native%20WebView-3DDC84?logo=android&logoColor=white)](https://github.com/enot6436-afk/gloom-browser#android-version-native-webview-port)
+
+[**📱 Скачать Android APK**](https://github.com/enot6436-afk/gloom-browser/releases/latest) · [**🐧 Linux wheel (.whl)**](https://github.com/enot6436-afk/gloom-browser/releases/latest) · [Все релизы](https://github.com/enot6436-afk/gloom-browser/releases) · [Дорожная карта](ROADMAP.md)
+
+</div>
+
+> **Примечание для Android-пользователей:** APK из релиза `v0.3.0` подписан стандартным debug-ключом (debug build). Приложение работает автономно, без рекламы и телеметрии, но перед установкой учитывайте это.
+
+## Кратко по-русски
+
+**Gloom** — настраиваемый браузер с акцентом на приватность сразу для двух платформ в одном репозитории:
+- **Linux (десктоп)** — Python 3.11+ и PySide6 / QtWebEngine: вкладки, панель закреплённых веб-приложений с изолированными профилями, каталог расширений из **Chrome Web Store** (Manifest V3, установка в один клик), магазин тем / галерея оформления, 11 встроенных палитр, собственная стартовая страница Gloom Start, встроенная блокировка рекламы, режим инкогнито, настройки приватности (`DNT`, `Sec-GPC`, прокси HTTP/SOCKS5/direct, очистка кэша и истории при выходе), интерфейс на русском и английском, упаковка `.whl` и `.desktop`-иконка.
+- **Android (`android/`)** — нативное приложение на Java + Android WebView (`minSdk 26`, Android 8.0+), не уменьшенное окно десктопа, а мобильный интерфейс: нижняя панель навигации, переключатель вкладок карточками, выдвижной ящик закреплённых приложений с оверлей-окнами, настоящий инкогнито-режим с очисткой временных профилей, встроенный блокировщик рекламы, 11 тем, языки RU/EN, полноэкранное видео.
+
+Подробности, ограничения и проверки — ниже в английском описании и в `STATUS.md`.
+
+---
+
 
 Gloom is a customizable, privacy-focused web browser: a Linux desktop application
 built with Python and PySide6 (QtWebEngine), plus a native Android port built with
@@ -18,7 +44,7 @@ Gloom installs as a normal Python package with a `gloom` console/graphical entry
 bundled themes, icons and brand assets (no extra files need to be copied by hand).
 
 ```bash
-cd /home/void/My-Broyzer
+cd gloom-browser
 python3 -m venv .venv
 .venv/bin/pip install -e .
 .venv/bin/gloom
@@ -92,7 +118,7 @@ chrome (not a scaled-down desktop window) and keeps the Gloom identity:
 Build and install:
 
 ```bash
-cd /home/void/My-Broyzer/android
+cd gloom-browser/android
 # Requires JDK 17 and an Android SDK with platform android-36 + build-tools 36.0.0.
 # ANDROID_HOME must point at the SDK (or set sdk.dir in android/local.properties).
 ./gradlew assembleDebug
@@ -132,7 +158,7 @@ Android-specific behavior and limits:
 ## Run (development)
 
 ```bash
-cd /home/void/My-Broyzer
+cd gloom-browser
 .venv/bin/python -m gloom
 # or, after installing once:
 .venv/bin/gloom
